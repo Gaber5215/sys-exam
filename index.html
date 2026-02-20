@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الامتحانات الإلكتروني | الرئيسية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="landing-body">
+
+    <nav class="landing-nav">
+        <div class="logo-box">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="nav-links">
+            <a href="auth/login.html" class="btn-text">تسجيل الدخول</a>
+            <a href="auth/register.html" class="btn-primary">حساب جديد</a>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <span class="badge-pill">الإصدار التعليمي 1.0</span>
+            <h1>نظام إدارة الامتحانات <br> <span class="highlight-text">بذكاء وسهولة</span></h1>
+            <p>منصة متكاملة تمكن المعلمين من إنشاء اختبارات تفاعلية، وتتيح للطلاب تقديمها في بيئة آمنة وسلسة مع نتائج فورية.</p>
+            
+            <div class="hero-actions">
+                <a href="auth/login.html" class="btn-lg-primary">
+                    ابدأ الآن <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <a href="#features" class="btn-lg-secondary">
+                    اكتشف المميزات
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <div class="floating-card card-1">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>طالب</span>
+            </div>
+            <div class="floating-card card-2">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>معلم</span>
+            </div>
+            <div class="floating-card card-3">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>نتائج</span>
+            </div>
+            <div class="glass-circle"></div>
+        </div>
+    </header>
+
+    <section id="features" class="features-section">
+        <div class="section-title">
+            <h2>لماذا تختار نظامنا؟</h2>
+            <p>حلول تقنية مصممة لخدمة العملية التعليمية</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box blue"><i class="fa-solid fa-bolt"></i></div>
+                <h3>سرعة وكفاءة</h3>
+                <p>إنشاء الامتحانات في دقائق وتصحيح تلقائي فوري يوفر وقت المعلم.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box purple"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>أمان وموثوقية</h3>
+                <p>بيئة اختبار آمنة تمنع الغش وتضمن نزاهة النتائج الأكاديمية.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box green"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>تحليلات دقيقة</h3>
+                <p>تقارير مفصلة ورسوم بيانية توضح مستوى أداء الطلاب بدقة.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <p>جميع الحقوق محفوظة &copy; 2026 - مشروع نظام الامتحانات الجامعي</p>
+    </footer>
+
+    <script>
+        // Check if user is already logged in
+        const user = JSON.parse(localStorage.getItem('examSystem_currentUser'));
+        if (user) {
+            // Redirect based on role
+            let path = '';
+            if (user.role === 'admin') path = 'admin/dashboard.html';
+            else if (user.role === 'teacher') path = 'teacher/dashboard.html';
+            else if (user.role === 'student') path = 'student/dashboard.html';
+            
+            if (path) window.location.href = path;
+        }
+    </script>
+</body>
+</html>
